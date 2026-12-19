@@ -127,11 +127,26 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
 .profile-links{display:flex;flex-direction:column;gap:.45rem;min-width:0}
 .profile-links a{color:var(--muted);text-decoration:none;letter-spacing:.06em;transition:color .3s;overflow-wrap:anywhere}
 .profile-links a:hover{color:var(--gold)}
+.js-mail{white-space:nowrap}
 .profile-note{font-size:.85rem;color:var(--muted-light);letter-spacing:.06em;line-height:1.8}
 .work-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
 .work-badges .work-status{margin-bottom:0}
 .work-length{display:inline-flex;align-items:center;gap:.35rem;font-size:.7rem;letter-spacing:.15em;color:var(--gold-pale);background:rgba(201,168,76,.14);padding:.2rem .7rem}
 .work-length .len-mark{font-size:.75rem;color:var(--gold)}
+
+.inquiry{margin-top:.6rem;border:1px solid rgba(201,168,76,.22)}
+.inquiry summary{cursor:pointer;list-style:none;padding:.7rem 1rem;font-size:.85rem;letter-spacing:.12em;color:var(--gold);min-height:44px;display:flex;align-items:center;gap:.6rem}
+.inquiry summary::-webkit-details-marker{display:none}
+.inquiry summary::before{content:'＋';font-size:.8rem;color:var(--gold)}
+.inquiry[open] summary::before{content:'－'}
+.inquiry summary:hover{background:rgba(201,168,76,.05)}
+.inquiry-lead{font-size:.82rem!important;color:var(--muted-light)!important;line-height:1.8!important;padding:0 1rem;margin:0 0 .6rem!important}
+.inquiry-body{margin:0 1rem;padding:1rem;background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.12);font-family:var(--serif-jp);font-size:.85rem;line-height:1.9;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.inquiry-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;padding:1rem}
+.inquiry-btn{font-family:var(--serif-jp);font-size:.8rem;letter-spacing:.12em;color:var(--gold);background:none;border:1px solid rgba(201,168,76,.35);padding:.55rem 1.1rem;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none;transition:all .3s}
+.inquiry-btn:hover{color:var(--gold-pale);border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.06)}
+.profile-links a.inquiry-btn{color:var(--gold)}
+.inquiry-status{font-size:.8rem;color:var(--gold-pale)}
 
 /* AWARD */
 .award-inner{max-width:740px;margin:0 auto}
@@ -146,8 +161,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
 .award-badge:hover{color:var(--gold-pale);border-color:rgba(201,168,76,.6)}
 
 /* WORKS GRID */
-.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid rgba(201,168,76,.12);max-width:960px;margin:0 auto}
-.work-card{background:var(--void);padding:0;transition:background .3s;text-decoration:none;display:flex;flex-direction:column;box-shadow:1px 0 0 rgba(201,168,76,.12),0 1px 0 rgba(201,168,76,.12)}
+.works-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,318px));justify-content:start;gap:1px;padding:1px;max-width:960px;margin:0 auto}
+.work-card{background:var(--void);padding:0;transition:background .3s;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(201,168,76,.12)}
 .work-card:hover{background:rgba(201,168,76,.04)}
 .work-thumb{position:relative;height:140px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(to bottom,rgba(201,168,76,.04),transparent 70%);border-bottom:1px solid rgba(201,168,76,.12)}
 .thumb-motif{width:100%;height:100%;color:var(--gold);filter:hue-rotate(var(--thumb-hue,0deg));opacity:.55;transition:opacity .3s}
@@ -212,6 +227,7 @@ footer{border-top:1px solid rgba(201,168,76,.1);padding:2.8rem 2.5rem;text-align
   .works-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:480px){
+  .profile-list li{flex-direction:column;gap:.5rem}
   .works-grid{grid-template-columns:1fr}
   .hero-nav-grid{grid-template-columns:repeat(2,1fr)}
   body{font-size:15px}
@@ -318,8 +334,30 @@ footer{border-top:1px solid rgba(201,168,76,.1);padding:2.8rem 2.5rem;text-align
       <ul class="profile-list">
         <li><span class="profile-key">ジャンル</span><span class="profile-val">日常系 / ヒューマンドラマ / コメディー / 青春群像劇 / 恋愛 / 批評</span></li>
         <li><span class="profile-key">コンタクト</span><span class="profile-val profile-links">
-          <a href="mailto:morozumi.senka@gmail.com">✉ morozumi.senka@gmail.com</a>
+          <a class="js-mail" href="#contact-template" data-u="aknes.imuzorom" data-d="moc.liamg">✉ morozumi.senka [at] gmail.com</a>
           <span class="profile-note">連載・執筆・音声化・朗読のご相談もお気軽に。</span>
+          <details class="inquiry" id="contact-template">
+            <summary>ご依頼・ご相談用テンプレート</summary>
+            <p class="inquiry-lead">以下をコピーしてメールにお使いください。分かる範囲のご記入で構いません。</p>
+<pre class="inquiry-body" id="inquiry-text">件名：【ご依頼・ご相談】（ご依頼内容）／（お名前）
+
+諸墨閃果 様
+
+■ お名前・ご所属：
+（個人の方はお名前のみで構いません）
+■ ご連絡先：
+■ ご依頼の種類：連載 ／ 執筆 ／ 音声化・朗読 ／ その他
+■ 内容の概要：
+■ 掲載・公開先：
+■ スケジュール（締切・公開予定）：
+■ ご予算・報酬条件：
+■ その他・ご質問：</pre>
+            <div class="inquiry-actions">
+              <button type="button" class="inquiry-btn" id="inquiry-copy">テンプレートをコピー</button>
+              <a class="inquiry-btn js-mail-compose" href="#contact-template">この内容でメールを作成</a>
+              <span class="inquiry-status" id="inquiry-status" role="status" aria-live="polite"></span>
+            </div>
+          </details>
         </span></li>
         <li><span class="profile-key">SNS</span><span class="profile-val profile-links">
           <a href="https://x.com/MorozumiSenka" target="_blank" rel="noopener">X → @MorozumiSenka</a>
@@ -361,80 +399,8 @@ footer{border-top:1px solid rgba(201,168,76,.1);padding:2.8rem 2.5rem;text-align
       <span class="work-link">カクヨムで読む →</span>
       </div>
     </a>
-    <a class="work-card" href="https://monogatary.com/story/549459" target="_blank" rel="noopener">
-      <div class="work-thumb" aria-hidden="true"><svg class="thumb-motif" style="--thumb-hue:28deg" viewBox="0 0 400 170"><use href="#thumb-motif"></use></svg></div>
-      <div class="work-card-body">
-      <div class="work-num">No.03</div>
-      <div class="work-badges"><span class="work-status">完結</span><span class="work-length"><span class="len-mark" aria-hidden="true">◇</span>掌編</span></div>
-      <div class="work-genre">コメディー・お笑い</div>
-      <div class="work-title">コペルニカン・フリップ・ナイト</div>
-      <div class="work-meta">第4回GO-mono短編文学賞</div>
-      <div class="work-desc">お悩み相談コーナーのゲストに選ばれ、ステージに引き上げられた売れない画家志望の青年。司会者のミス・モーブに促されて自分の絵を披露するが、客席からは容赦ないヤジが飛ぶ。夢と現実の狭間で揺らぐ等身大の葛藤と、予測不能なステージの行方を描いたショートストーリー。</div>
-      <span class="work-link">読む →</span>
-      </div>
-    </a>
-    <a class="work-card" href="https://monogatary.com/story/549478" target="_blank" rel="noopener">
-      <div class="work-thumb" aria-hidden="true"><svg class="thumb-motif" style="--thumb-hue:-22deg" viewBox="0 0 400 170"><use href="#thumb-motif"></use></svg></div>
-      <div class="work-card-body">
-      <div class="work-num">No.04</div>
-      <div class="work-badges"><span class="work-status">完結</span><span class="work-length"><span class="len-mark" aria-hidden="true">◇</span>掌編</span></div>
-      <div class="work-genre">ヒューマンドラマ・日常系</div>
-      <div class="work-title">モーニング・オーバー</div>
-      <div class="work-meta">第4回GO-mono短編文学賞</div>
-      <div class="work-desc">不運な絵画の修復と発掘を続ける女性画商のエラは、あるオークションで手に入れたオランダの静物画に不自然な加筆の痕跡を見つける。真実を確かめるため、スタッフと共に専門機関での調査や洗浄を進めていくと、絵画の奥底から驚くべき秘密が浮かび上がってくる。歴史に埋もれた画家たちの過去と、絵に秘められた謎をめぐる物語。</div>
-      <span class="work-link">読む →</span>
-      </div>
-    </a>
-    <a class="work-card" href="https://note.com/morozumi_senka/n/ncb36c6f70f41" target="_blank" rel="noopener">
-      <div class="work-thumb" aria-hidden="true"><svg class="thumb-motif" style="--thumb-hue:225deg" viewBox="0 0 400 170"><use href="#thumb-motif"></use></svg></div>
-      <div class="work-card-body">
-      <div class="work-num">No.05</div>
-      <div class="work-badges"><span class="work-status">完結</span><span class="work-length"><span class="len-mark" aria-hidden="true">◇</span>掌編</span></div>
-      <div class="work-genre">ヒューマンドラマ</div>
-      <div class="work-title">月のエチュード</div>
-      <div class="work-desc">渡せないものを、渡さないということ。<br>届かない距離のまま完結する、ひとつの関係の物語。</div>
-      <span class="work-link">Note で読む →</span>
-      </div>
-    </a>
-    <a class="work-card" href="https://note.com/morozumi_senka/n/n83e48671d8ed" target="_blank" rel="noopener">
-      <div class="work-thumb" aria-hidden="true"><svg class="thumb-motif" style="--thumb-hue:-55deg" viewBox="0 0 400 170"><use href="#thumb-motif"></use></svg></div>
-      <div class="work-card-body">
-      <div class="work-num">No.06</div>
-      <div class="work-badges"><span class="work-status">完結</span><span class="work-length"><span class="len-mark" aria-hidden="true">◇</span>掌編</span></div>
-      <div class="work-genre">ヒューマンドラマ・恋愛</div>
-      <div class="work-title">45度のミネストローネ</div>
-      <div class="work-desc">殺人鬼だと聞かされた女は、なぜか朝食を作って笑っていた。<br>スープがぬるくなるまでのあいだに明かされる、ふたりの秘密。</div>
-      <span class="work-link">Note で読む →</span>
-      </div>
-    </a>
   </div>
 
-  <p class="subgroup-label">公募応募中</p>
-  <div class="works-grid">
-    <a class="work-card" href="https://novelup.plus/story/735305367/841193844" target="_blank" rel="noopener">
-      <div class="work-thumb" aria-hidden="true"><svg class="thumb-motif" style="--thumb-hue:-40deg" viewBox="0 0 400 170"><use href="#thumb-motif"></use></svg></div>
-      <div class="work-card-body">
-      <div class="work-num">No.01</div>
-      <div class="work-badges"><span class="work-status">応募中</span></div>
-      <div class="work-genre">ヒューマンドラマ・日常系</div>
-      <div class="work-title">憧れのトーキョー・ルームツアー</div>
-      <div class="work-meta">5分後書籍コン応募作品</div>
-      <div class="work-desc">家賃の値上がりに絶望していた上京したての青年は、駅前の大豪邸が「光熱費込み1万円」で入居者を募集している怪しげなチラシを見つける。半信半疑ながらも好奇心に駆られて内見に訪れた彼は、一風変わった偏屈な老人に出迎えられ、広大な屋敷の内部を案内されることになった。しかし、やがてこの建物が隠す、あまりにも奇事怪異な秘密の核心へと足を踏み入れていく。</div>
-      <span class="work-link">読む →</span>
-      </div>
-    </a>
-    <a class="work-card" href="https://monogatary.com/story/555148" target="_blank" rel="noopener">
-      <div class="work-thumb" aria-hidden="true"><svg class="thumb-motif" style="--thumb-hue:75deg" viewBox="0 0 400 170"><use href="#thumb-motif"></use></svg></div>
-      <div class="work-card-body">
-      <div class="work-num">No.02</div>
-      <div class="work-badges"><span class="work-status">応募中</span><span class="work-length"><span class="len-mark" aria-hidden="true">◈</span>短編</span></div>
-      <div class="work-genre">青春群像劇</div>
-      <div class="work-title">オンリー・ユアーズ・インクルージョン</div>
-      <div class="work-desc">転校生、中野澪央が編入し三ヶ月。クラスは空中分解の危機を迎えていた。とある噂話を発端に、事態は波乱の展開を迎える。複雑に絡み合う人間関係、それぞれの心に落ちる影。揺れ惑う恋心、譲れない思いは、宝石の成長過程で取り込まれた異物や内包物（インクルージョン）のように、ただ一つの個性として物語の輪郭を形づくっていく。瀬戸内の海で巻き起こる、長く短い青春の物語。</div>
-      <span class="work-link">読む →</span>
-      </div>
-    </a>
-  </div>
 </section>
 
 <!-- 批評・Art -->
@@ -529,6 +495,36 @@ function closeMenu(){
   document.getElementById('hamburger').setAttribute('aria-expanded','false');
   document.body.style.overflow='';
 }
+</script>
+<script>
+(function(){
+  /* メールアドレスはページ表示時に組み立てる（自動収集プログラムに拾われにくくするため） */
+  var src=document.querySelector('.js-mail');
+  if(!src) return;
+  var r=function(s){return s.split('').reverse().join('')};
+  var addr=r(src.dataset.u)+'@'+r(src.dataset.d);
+  src.textContent='✉ '+addr;
+  src.href='mailto:'+addr;
+  var text=document.getElementById('inquiry-text').textContent;
+  var lines=text.split('\n');
+  var subject=lines[0].replace(/^件名：/,'');
+  var body=lines.slice(1).join('\n').replace(/^\n+/,'');
+  var compose=document.querySelector('.js-mail-compose');
+  compose.href='mailto:'+addr+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'));
+  var status=document.getElementById('inquiry-status');
+  var done=function(msg){status.textContent=msg;setTimeout(function(){status.textContent=''},3000)};
+  document.getElementById('inquiry-copy').addEventListener('click',function(){
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){done('コピーしました')},fallback);
+    }else{fallback()}
+    function fallback(){
+      var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');
+      t.style.position='absolute';t.style.left='-9999px';document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');done('コピーしました')}catch(e){done('長押しまたは選択してコピーしてください')}
+      document.body.removeChild(t);
+    }
+  });
+})();
 </script>
 </body>
 </html>
